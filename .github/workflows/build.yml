@@ -1,0 +1,48 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Build unsigned app
+        run: |
+          xcodebuild \
+            -project IphoneMic.xcodeproj \
+            -scheme IphoneMic \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package ipa
+        run: |
+          rm -rf Payload IphoneMic.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/IphoneMic.app Payload/
+          zip -qr IphoneMic.ipa Payload
+          ls -lh IphoneMic.ipa
+
+      - name: Upload ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: IphoneMic-unsigned-ipa
+          path: IphoneMic.ipa
+          if-no-files-found: error

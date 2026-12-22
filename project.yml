@@ -1,0 +1,30 @@
+name: IphoneMic
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  IphoneMic:
+    type: application
+    platform: iOS
+    sources:
+      - path: ios
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: IphoneMic
+        NSMicrophoneUsageDescription: Streams the iPhone microphone to your computer over USB.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.iphonemic
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
